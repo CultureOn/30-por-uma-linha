@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel · 30 POR UMA LINHA</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.wrap{max-width:1100px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{border:3px solid var(--ink);background:#fffaf0;padding:12px}
+.stat b{display:block;font:900 34px/1 Archivo,sans-serif}
+.stat span{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tablebox{overflow-x:auto;border:3px solid var(--ink);background:#fffaf0}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list th,table.list td{padding:8px 10px;border-bottom:1px solid #d6c59b;text-align:left;vertical-align:middle;white-space:nowrap}
+table.list th{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;background:var(--yellow)}
+.dup{background:#f6c9c3}
+.pill{font:600 11px "IBM Plex Mono",monospace;padding:3px 6px;border:2px solid var(--ink)}
+.pill.no{background:#f6c9c3}.pill.yes{background:#d7ebc4}
+dialog{border:3px solid var(--ink);padding:0;max-width:560px;width:calc(100% - 30px);background:var(--paper)}
+dialog .in{padding:20px;display:grid;gap:14px}
+dialog img{max-width:100%;max-height:340px;border:3px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;border:3px solid var(--ink);padding:16px;background:#fffaf0}
+select,input[type=number],input[type=datetime-local],input[type=email],input[type=password]{min-height:44px;border:3px solid var(--ink);padding:8px;font:16px Archivo,sans-serif;background:#fff;width:100%}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="hero" style="padding:18px 0">
+  <div class="wrap" style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h1 style="margin:0;font:900 28px Archivo,sans-serif;text-transform:uppercase">Painel do organizador</h1>
+    <button class="btn small alt" id="logout" hidden>Sair</button>
+  </div>
+</header>
+<main class="wrap" style="padding:24px 20px 60px">
+
+  <form id="login" style="max-width:420px">
+    <div><label for="email">Email</label><input type="email" id="email" autocomplete="username" required></div>
+    <div><label for="pw">Palavra-passe</label><input type="password" id="pw" autocomplete="current-password" required></div>
+    <div id="login-err" class="alert bad" role="alert" hidden></div>
+    <div><button class="btn" type="submit">Entrar</button></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+
+    <h2 style="font-size:22px">Inscrições</h2>
+    <div class="settings">
+      <div><label for="state">Estado</label>
+        <select id="state"><option value="auto">Automático (fecha no prazo)</option><option value="open">Forçar abertas</option><option value="closed">Forçar fechadas</option></select>
+        <p class="hint" id="state-now"></p></div>
+      <div><label for="closes">Prazo (hora de Lisboa)</label><input type="datetime-local" id="closes"></div>
+      <div><label for="adjust">Ajuste de passaportes a imprimir (+/−)</label><input type="number" id="adjust" step="1" value="0"></div>
+      <div style="display:flex;align-items:end"><button class="btn small" id="save-settings">Guardar definições</button></div>
+    </div>
+
+    <div class="bar">
+      <input type="text" id="q" placeholder="Pesquisar nome ou nº" aria-label="Pesquisar" style="max-width:320px">
+      <button class="btn small alt" id="csv">CSV passageiros</button>
+      <button class="btn small alt" id="csv-diet">CSV restrições</button>
+      <button class="btn small alt" id="zip">ZIP fotografias</button>
+      <button class="btn small alt" id="reload">Atualizar</button>
+    </div>
+    <p class="hint" id="zip-status" role="status"></p>
+    <div class="tablebox"><table class="list">
+      <thead><tr><th>Nº</th><th>Nome no passaporte</th><th>Nome completo</th><th>Viagem</th><th>Almoço</th><th>Jantar</th><th>Foto</th><th>Inscrito</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="hint">Linhas a vermelho: possível duplicado (mesmo nome completo).</p>
+
+    <h2 style="font-size:22px;margin-top:40px">Depois do evento</h2>
+    <p class="hint">Apaga todas as inscrições, restrições e fotografias. Não pode ser desfeito.</p>
+    <button class="btn small" id="purge" style="background:#9b1b14">Apagar todos os dados</button>
+  </div>
+
+  <dialog id="dlg"><form method="dialog" class="in" id="edit">
+    <h3 style="margin:0;font:900 22px Archivo,sans-serif;text-transform:uppercase" id="e-title"></h3>
+    <div id="e-photo" class="hint">Sem fotografia</div>
+    <div><label for="e-full">Nome completo</label><input type="text" id="e-full" maxlength="120"></div>
+    <div><label for="e-pass">Nome no passaporte</label><input type="text" id="e-pass" maxlength="40"></div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="e-trip"> Viagem</label>
+      <label class="check"><input type="checkbox" id="e-lunch"> Almoço</label>
+      <label class="check"><input type="checkbox" id="e-dinner"> Jantar</label>
+    </div>
+    <div><label for="e-diet">Restrições alimentares</label><textarea id="e-diet" maxlength="300"></textarea></div>
+    <div id="e-err" class="alert bad" hidden></div>
+    <div class="row">
+      <button class="btn small" value="save" id="e-save">Guardar</button>
+      <button class="btn small alt" value="cancel" formnovalidate>Fechar</button>
+      <button class="btn small" type="button" id="e-del" style="background:#9b1b14;margin-left:auto">Eliminar</button>
+    </div>
+  </form></dialog>
+</main>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script type="module" src="assets/admin.js"></script>
+</body>
+</html>

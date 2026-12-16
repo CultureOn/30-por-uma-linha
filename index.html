@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 POR UMA LINHA · Próxima paragem: 31.</title>
+<meta name="description" content="Bilheteira da viagem de anos do João pela Linha do Algarve. Domingo, 20 de dezembro de 2026.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEA81C">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="hero grain">
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="topline"><span>Bilheteira fictícia</span><span>Edição 031</span></div>
+    <h1 class="piece" aria-label="30 por uma linha">
+      <span class="n30" aria-hidden="true"><span class="l o">30</span><span class="l f">30</span></span>
+      <span class="tag" aria-hidden="true">por uma</span>
+      <span class="linha" aria-hidden="true"><span class="l o">linha</span><span class="l f">linha</span></span>
+    </h1>
+    <p class="sig">Próxima paragem: 31.</p>
+    <div class="facts">
+      <div><b>Quando</b>Domingo, 20 de dezembro de 2026</div>
+      <div><b>Check-in</b>10h00, junto à estação de Portimão</div>
+      <div><b>Percurso</b>Portimão → Fuseta → Tavira → Faro → Portimão</div>
+      <div><b>Inscrições</b><span id="deadline">até sexta, 18 de dezembro, 23h59</span></div>
+    </div>
+    <a class="btn" href="#inscricao" id="cta">Garantir o meu passaporte</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2><span class="k">01 · O percurso</span>Serviço regional. Confusão nacional.</h2>
+      <p>Almoço na Fuseta, no <strong>A do Rui</strong>. Cafés pelo caminho em Tavira e Faro. Jantar no <strong>McDonald's de Portimão</strong>.</p>
+      <p id="sched-flag"></p>
+      <table class="timetable" aria-describedby="sched-flag">
+        <thead><tr><th scope="col">Hora</th><th scope="col">Onde</th><th scope="col">O quê</th></tr></thead>
+        <tbody id="sched"></tbody>
+      </table>
+      <p class="hint">Na estação, 15 minutos antes de cada partida. Ninguém fica para trás.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><span class="k">02 · O bilhete</span>Cada passageiro compra o seu passe</h2>
+      <p>A viagem faz-se com o <strong>Passe Ferroviário Verde</strong> (cerca de 20 €) e o <strong>Cartão CP digital</strong> (cerca de 0,50 €). Valores sujeitos a confirmação na CP. Trata disto com antecedência, porque a emissão pode não ser imediata.</p>
+      <ul>
+        <li><a href="https://www.cp.pt/info/w/ferroviario-verde" target="_blank" rel="noopener">Passe Ferroviário Verde (cp.pt)</a></li>
+        <li><a href="https://www.cp.pt/info/w/requisitar-cartao-cp" target="_blank" rel="noopener">Requisitar o Cartão CP (cp.pt)</a></li>
+      </ul>
+      <p class="hint">Este site não vende bilhetes e não tem qualquer ligação à CP.</p>
+    </div>
+  </section>
+
+  <section id="inscricao" tabindex="-1">
+    <div class="wrap">
+      <h2><span class="k">03 · Inscrição</span>Garante o teu passaporte</h2>
+
+      <div id="closed" class="alert bad" hidden>As inscrições estão encerradas. Fala diretamente com o João.</div>
+      <div id="loading" class="hint">A verificar se as inscrições estão abertas…</div>
+      <div id="config-missing" class="alert bad" hidden>O site ainda não está ligado à base de dados (config.js por preencher).</div>
+
+      <form id="form" novalidate hidden>
+        <div>
+          <label for="full_name">Nome completo *</label>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div>
+          <label for="passport_name">Nome a imprimir no passaporte *</label>
+          <input id="passport_name" name="passport_name" type="text" maxlength="40" required aria-describedby="pn-hint">
+          <p class="hint" id="pn-hint">O nome por que te tratam. Até 40 caracteres.</p>
+        </div>
+        <fieldset>
+          <legend>Vais estar em… *</legend>
+          <div class="yn" role="radiogroup" aria-labelledby="l-trip"><span id="l-trip">Viagem de comboio</span><span class="opts">
+            <input type="radio" id="trip-y" name="trip" value="true"><label for="trip-y">Sim</label>
+            <input type="radio" id="trip-n" name="trip" value="false"><label for="trip-n">Não</label></span></div>
+          <div class="yn" role="radiogroup" aria-labelledby="l-lunch"><span id="l-lunch">Almoço na Fuseta</span><span class="opts">
+            <input type="radio" id="lunch-y" name="lunch" value="true"><label for="lunch-y">Sim</label>
+            <input type="radio" id="lunch-n" name="lunch" value="false"><label for="lunch-n">Não</label></span></div>
+          <div class="yn" role="radiogroup" aria-labelledby="l-dinner"><span id="l-dinner">Jantar em Portimão</span><span class="opts">
+            <input type="radio" id="dinner-y" name="dinner" value="true"><label for="dinner-y">Sim</label>
+            <input type="radio" id="dinner-n" name="dinner" value="false"><label for="dinner-n">Não</label></span></div>
+        </fieldset>
+        <div>
+          <label for="dietary">Restrições alimentares (opcional)</label>
+          <textarea id="dietary" name="dietary" maxlength="300" aria-describedby="d-hint"></textarea>
+          <p class="hint" id="d-hint">Só para organizar o almoço. Apenas o organizador vê esta informação.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Não preencher</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" id="consent" name="consent" required>
+          <span>Autorizo que o meu nome, presenças e fotografia sejam usados <strong>apenas</strong> para organizar a viagem e produzir o meu passaporte. Não há galeria pública. <span id="retention"></span></span></label>
+        <div id="form-err" class="alert bad" role="alert" hidden></div>
+        <div><button class="btn" type="submit" id="submit">Inscrever-me</button></div>
+        <p class="hint">Depois de te inscreveres, pedimos a fotografia para o passaporte.</p>
+      </form>
+
+      <div id="step2" hidden>
+        <div class="alert ok" role="status" id="ok-msg">Inscrição guardada.</div>
+        <div class="ticket" style="margin-top:18px">
+          <div class="main"><span>PASSAGEIRO</span><strong id="t-name"></strong><span>Classe Confusão · Origem Portimão · Destino Os 31</span></div>
+          <div class="no"><small>Nº</small><span id="t-no"></span></div>
+        </div>
+        <h3 style="font:900 22px Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px">Fotografia do passaporte</h3>
+        <div class="photo-box">
+          <div class="preview" id="preview">Sem foto</div>
+          <div>
+            <p style="margin:0 0 10px"><span class="status missing" id="photo-status">Fotografia em falta: inscrição incompleta</span></p>
+            <p class="hint" style="margin:0 0 12px">Uma foto nítida, de frente ou de lado, com a cara bem visível. JPG, PNG ou WebP, até 8 MB. Vai sair a preto e branco.</p>
+            <label for="photo" class="btn alt small" style="display:inline-flex">Escolher fotografia</label>
+            <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <button class="btn small" type="button" id="upload" disabled>Enviar foto</button>
+            <progress id="prog" max="100" value="0" hidden></progress>
+            <div id="photo-err" class="alert bad" role="alert" hidden style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:22px">
+          <strong>A tua ligação pessoal.</strong> Guarda-a para enviar ou trocar a fotografia mais tarde, até ao fecho das inscrições. Não a partilhes.
+          <div class="linkbox"><input id="mylink" readonly aria-label="Ligação pessoal"><button class="btn small alt" type="button" id="copy">Copiar</button></div>
+        </div>
+        <p class="hint">O passaporte é personalizado depois de fecharem as inscrições, no sábado 19/12, e entregue no check-in.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">30 POR UMA LINHA · Festa privada de anos. Sem ligação à CP. · <a href="admin.html">Organização</a></div></footer>
+
+<script src="assets/vendor/supabase.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
