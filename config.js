@@ -13,7 +13,7 @@ window.LINHA_CONFIG = {
   SCHEDULE: [
     { time: "10:00", place: "Portimão",           what: "Encontro, café junto à estação, check-in e passaportes" },
     { time: "10:50", place: "Portimão",           what: "Partida · InterRegional 881" },
-    { time: "12:14", place: "Fuseta-A",           what: "Chegada · almoço no À do Rui a partir das 12h30" },
+    { time: "12:14", place: "Fuseta-A",           what: "Chegada · almoço no À do Rui (cozinha das 12h às 14h30)" },
     { time: "15:13", place: "Fuseta-A",           what: "Partida · Regional 5905" },
     { time: "15:29", place: "Tavira",             what: "Café, passeio e desafios. Na estação às 16h44" },
     { time: "16:59", place: "Tavira",             what: "Partida · Regional 5712" },

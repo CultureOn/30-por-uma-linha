@@ -34,7 +34,7 @@ for (const r of C.SCHEDULE) {
 }
 $("sched-flag").innerHTML = C.SCHEDULE_CONFIRMED
   ? '<span class="badge">Horários confirmados</span>'
-  : '<span class="badge">Horários a confirmar</span> Ainda estamos a validar com a CP. Pode mudar.';
+  : '<span class="badge">Horário CP de 19/07/2026</span> Confirma na app da CP no próprio dia. Pode haver alterações.';
 $("retention").textContent = C.RETENTION_TEXT || "";
 
 const configured = C.SUPABASE_URL && !C.SUPABASE_URL.includes("SEU-PROJETO") && C.SUPABASE_ANON_KEY && !C.SUPABASE_ANON_KEY.startsWith("COLAR");
