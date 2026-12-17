@@ -11,17 +11,20 @@ window.LINHA_CONFIG = {
   // Horários: false = mostra "a confirmar" no site. Pôr true só depois de validar na CP para 20/12/2026.
   SCHEDULE_CONFIRMED: false,
   SCHEDULE: [
-    { time: "10:00", place: "Portimão",  what: "Check-in, primeiro café, entrega de passaportes" },
-    { time: "10:50", place: "Portimão",  what: "Partida para a Fuseta" },
-    { time: "12:14", place: "Fuseta-A",  what: "Almoço no A do Rui" },
-    { time: "15:13", place: "Fuseta-A",  what: "Partida para Tavira" },
-    { time: "15:29", place: "Tavira",    what: "Café/bar e passeio pelo centro" },
-    { time: "17:59", place: "Tavira",    what: "Partida para Faro" },
-    { time: "18:35", place: "Faro",      what: "Último café / brinde perto da estação" },
-    { time: "19:36", place: "Faro",      what: "Partida para Portimão" },
-    { time: "20:59", place: "Portimão",  what: "Chegada e jantar no McDonald's de Portimão" }
+    { time: "10:00", place: "Portimão",           what: "Encontro, café junto à estação, check-in e passaportes" },
+    { time: "10:50", place: "Portimão",           what: "Partida · InterRegional 881" },
+    { time: "12:14", place: "Fuseta-A",           what: "Chegada · almoço no À do Rui a partir das 12h30" },
+    { time: "15:13", place: "Fuseta-A",           what: "Partida · Regional 5905" },
+    { time: "15:29", place: "Tavira",             what: "Café, passeio e desafios. Na estação às 16h44" },
+    { time: "16:59", place: "Tavira",             what: "Partida · Regional 5712" },
+    { time: "17:35", place: "Faro",               what: "Chegada · transbordo de 12 minutos, todos juntos" },
+    { time: "17:47", place: "Faro",               what: "Partida · Regional 5802" },
+    { time: "18:20", place: "Albufeira–Ferreiras", what: "Chegada · Snack-Bar Vidaul, convívio e bingo" },
+    { time: "20:17", place: "Albufeira–Ferreiras", what: "Partida · Regional 5804. Na estação às 20h02" },
+    { time: "20:59", place: "Portimão",           what: "Chegada" },
+    { time: "21:15", place: "Portimão",           what: "Jantar no McDonald's (unidade a confirmar)" }
   ],
   // Nomes dos cafés/bares confirmados (deixar "" até confirmar)
-  CAFES: { portimao: "", tavira: "", faro: "" },
+  CAFES: { portimao: "", tavira: "Veneza Caffe", ferreiras: "Snack-Bar Vidaul" },
   RETENTION_TEXT: "Os dados e fotografias são apagados até 30 dias depois do evento."
 };
