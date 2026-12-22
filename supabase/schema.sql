@@ -6,7 +6,7 @@ create extension if not exists pgcrypto with schema extensions;
 -- ───────────── Definições (uma linha só) ─────────────
 create table if not exists public.settings (
   id int primary key default 1 check (id = 1),
-  closes_at timestamptz not null default '2026-12-18 23:59:59 Europe/Lisbon',
+  closes_at timestamptz not null default '2026-12-24 23:59:59 Europe/Lisbon',
   manual_state text not null default 'auto' check (manual_state in ('auto','open','closed')),
   print_adjust int not null default 0,
   updated_at timestamptz not null default now()
