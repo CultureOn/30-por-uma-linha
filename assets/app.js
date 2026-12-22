@@ -18,6 +18,7 @@ const MSG = {
   tipo_invalido: "Esse ficheiro não é JPG, PNG nem WebP.",
   token_invalido: "A ligação pessoal não é válida.",
   inscricao_nao_encontrada: "Não encontrámos a tua inscrição. Confirma a ligação pessoal.",
+  foto_ja_enviada: "A tua fotografia já foi enviada. Para a trocar, fala com o João.",
 };
 const human = (e) => {
   const m = String(e?.message || e?.error || e || "");
@@ -105,7 +106,8 @@ function showStep2(no, name, hasPhoto, open) {
   $("t-no").textContent = no; $("t-name").textContent = name;
   $("mylink").value = `${location.origin}${location.pathname}#t=${token}`;
   setPhotoStatus(hasPhoto);
-  if (!open) {
+  if (hasPhoto) { showPass(); }
+  else if (!open) {
     $("photo").disabled = true; $("upload").disabled = true;
     $("photo-err").textContent = "As inscrições fecharam: já não é possível alterar a fotografia."; $("photo-err").hidden = false;
   }
@@ -143,7 +145,7 @@ $("upload").addEventListener("click", () => {
   xhr.onload = () => {
     $("upload").textContent = "Enviar foto"; prog.hidden = true;
     let res = {}; try { res = JSON.parse(xhr.responseText); } catch {}
-    if (xhr.status === 200 && res.ok) { setPhotoStatus(true); $("upload").disabled = true; chosen = null; showDone(); }
+    if (xhr.status === 200 && res.ok) { setPhotoStatus(true); showPass(); chosen = null; showDone(); }
     else { pe.textContent = human(res.error || ""); pe.hidden = false; $("upload").disabled = false; }
   };
   xhr.onerror = () => { $("upload").textContent = "Enviar foto"; prog.hidden = true; pe.textContent = "Falhou a ligação. A foto não foi enviada; tenta outra vez."; pe.hidden = false; $("upload").disabled = false; };
@@ -207,4 +209,54 @@ dialog.done::backdrop{background:rgba(20,19,18,.82)}
   d.querySelector("#done-ph").replaceChildren(...(prev ? [Object.assign(new Image(), { src: prev.src, alt: "" })] : []));
   if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
   d.querySelector("#done-close").focus();
+}
+
+// ───────────── Vista do passe (depois de a foto ser enviada) ─────────────
+function showPass() {
+  if (!document.getElementById("pass-css")) {
+    const st = document.createElement("style"); st.id = "pass-css";
+    st.textContent = `
+.passview{width:100%;max-width:340px;aspect-ratio:105/148;background:var(--black);color:var(--cream);border:3px solid var(--cream);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;position:relative;overflow:hidden}
+.passview .hd{display:flex;justify-content:space-between;font:800 10px Archivo,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.passview .ttl{font:400 52px/.9 Anton,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.passview .rule{height:3px;background:var(--cream);border-radius:2px}
+.passview .mid{display:flex;gap:12px;flex:1;min-height:0}
+.passview .ph{width:44%;border-radius:10px;overflow:hidden;background:var(--cream);color:var(--black);display:flex;align-items:center;justify-content:center;text-align:center;font:800 10px Archivo,sans-serif;text-transform:uppercase;padding:4px}
+.passview .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25)}
+.passview .ph:has(img){padding:0}
+.passview .f{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.passview .f small{display:block;font:800 9px Archivo,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--pink)}
+.passview .f b{display:block;font:400 22px/1 Anton,"Arial Narrow",sans-serif;text-transform:uppercase}
+.passview .nm small{display:block;font:800 9px Archivo,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--pink);margin-bottom:3px}
+.passview .nm b{display:block;font:400 26px/1 Anton,"Arial Narrow",sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.passview .ft{display:flex;justify-content:space-between;font:800 9px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.6px}
+.passview .ft span:last-child{color:var(--pink)}
+.passview .stamp{position:absolute;right:14px;top:64px;transform:rotate(-12deg);border:3px solid var(--pink);color:var(--pink);border-radius:10px;padding:5px 9px;font:400 15px/1 Anton,"Arial Narrow",sans-serif;text-transform:uppercase;opacity:.92}`;
+    document.head.appendChild(st);
+  }
+  const box = document.querySelector(".photo-box");
+  if (!box || document.querySelector(".passview")) return;
+  const prev = $("preview").querySelector("img");
+  const v = document.createElement("div");
+  v.className = "passview"; v.setAttribute("role", "img");
+  v.setAttribute("aria-label", `Passaporte de ${$("t-name").textContent}, passageiro ${$("t-no").textContent}`);
+  v.innerHTML = `<div class="hd"><span>30 por uma linha</span><span>Edição 031</span></div>
+<div class="ttl">Passageiro</div><div class="rule"></div>
+<div class="mid"><div class="ph"></div><div class="f">
+  <div><small>Nº</small><b class="pv-no"></b></div>
+  <div><small>Classe</small><b>Tibaria</b></div>
+  <div><small>Validade</small><b>26.12.2026</b></div>
+</div></div>
+<div class="rule"></div>
+<div class="nm"><small>Nome</small><b class="pv-name"></b></div>
+<div class="ft"><span>Origem: Portimão</span><span>Destino: Os 31</span></div>
+<div class="stamp">Embarque<br>garantido</div>`;
+  v.querySelector(".pv-no").textContent = $("t-no").textContent;
+  v.querySelector(".pv-name").textContent = $("t-name").textContent;
+  const ph = v.querySelector(".ph");
+  if (prev) ph.replaceChildren(Object.assign(new Image(), { src: prev.src, alt: "" }));
+  else ph.textContent = "Fotografia recebida";
+  box.hidden = true; box.after(v);
+  const h = document.querySelector("#step2 h3"); if (h) h.textContent = "O teu passe";
+  $("photo").disabled = true; $("upload").disabled = true;
 }
