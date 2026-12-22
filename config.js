@@ -5,10 +5,10 @@
 // NUNCA colocar aqui a service_role key.
 // ─────────────────────────────────────────────────────────────
 window.LINHA_CONFIG = {
-  SUPABASE_URL: "https://SEU-PROJETO.supabase.co",
-  SUPABASE_ANON_KEY: "COLAR_AQUI_A_ANON_KEY",
+  SUPABASE_URL: "https://xptrhzvlhdommalrlcjw.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdHJoenZsaGRvbW1hbHJsY2p3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MzM0NzYsImV4cCI6MjExMzUwOTQ3Nn0.Wm2eETWc_nJ04d78N5j9Zz8sF6jc7TzzyWtXp7ieZwc",
 
-  // Horários: false = mostra "a confirmar" no site. Pôr true só depois de validar na CP para 20/12/2026.
+  // Horários: false = mostra "a confirmar" no site. Pôr true só depois de validar na CP para 26/12/2026.
   SCHEDULE_CONFIRMED: false,
   SCHEDULE: [
     { time: "10:00", place: "Portimão",           what: "Encontro, café junto à estação, check-in e passaportes" },
