@@ -143,7 +143,7 @@ $("upload").addEventListener("click", () => {
   xhr.onload = () => {
     $("upload").textContent = "Enviar foto"; prog.hidden = true;
     let res = {}; try { res = JSON.parse(xhr.responseText); } catch {}
-    if (xhr.status === 200 && res.ok) { setPhotoStatus(true); $("upload").disabled = true; chosen = null; $("photo-status").focus?.(); }
+    if (xhr.status === 200 && res.ok) { setPhotoStatus(true); $("upload").disabled = true; chosen = null; showDone(); }
     else { pe.textContent = human(res.error || ""); pe.hidden = false; $("upload").disabled = false; }
   };
   xhr.onerror = () => { $("upload").textContent = "Enviar foto"; prog.hidden = true; pe.textContent = "Falhou a ligação. A foto não foi enviada; tenta outra vez."; pe.hidden = false; $("upload").disabled = false; };
@@ -159,3 +159,52 @@ $("copy").addEventListener("click", async () => {
 });
 
 init();
+
+// ───────────── Janela de confirmação depois da foto ─────────────
+function showDone() {
+  if (!document.getElementById("done-css")) {
+    const st = document.createElement("style"); st.id = "done-css";
+    st.textContent = `
+dialog.done{border:0;padding:0;max-width:440px;width:calc(100% - 32px);background:transparent;color:var(--black)}
+dialog.done::backdrop{background:rgba(20,19,18,.82)}
+.done .card{background:var(--cream);border-radius:20px;overflow:hidden}
+.done .top{background:var(--pink);padding:18px 20px 14px}
+.done .top small{font:800 12px Archivo,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.done h2{font:400 clamp(44px,13vw,64px)/.92 Anton,"Arial Narrow",sans-serif;text-transform:uppercase;margin:6px 0 0;color:var(--black)}
+.done .body{padding:18px 20px 20px;display:grid;gap:14px}
+.done .pass{display:flex;gap:14px;align-items:center;border-bottom:3px dashed var(--black);padding-bottom:14px}
+.done .pass .ph{width:72px;height:90px;border-radius:10px;overflow:hidden;background:#ddd8cc;flex-shrink:0}
+.done .pass .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.done .pass b{display:block;font:400 26px/1.05 Anton,"Arial Narrow",sans-serif;text-transform:uppercase}
+.done .pass span{font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.done p{margin:0;font:600 15px/1.45 Archivo,sans-serif}
+.done strong{color:var(--black);font-weight:900}
+.done .row{display:flex;gap:10px;flex-wrap:wrap}
+.done .btn.alt{color:var(--black);border-color:var(--black)}
+.done .btn.alt:hover{background:var(--black);color:var(--cream)}`;
+    document.head.appendChild(st);
+  }
+  let d = document.getElementById("done");
+  if (!d) {
+    d = document.createElement("dialog"); d.id = "done"; d.className = "done";
+    d.setAttribute("aria-labelledby", "done-title");
+    d.innerHTML = `<div class="card">
+  <div class="top"><small>Próxima paragem: 31</small><h2 id="done-title">Estás<br>dentro</h2></div>
+  <div class="body">
+    <div class="pass"><div class="ph" id="done-ph"></div><div><span>Passageiro</span><b id="done-name"></b><span>Nº <span id="done-no"></span></span></div></div>
+    <p>Fotografia recebida. O teu passaporte vai ser impresso e entregue no check-in.</p>
+    <p><strong>Sábado, 26.12.2026 · 10h00</strong><br>Junto à estação de Portimão. Traz o Passe Ferroviário Verde.</p>
+    <div class="row"><button class="btn" type="button" id="done-plan">Ver o plano</button><button class="btn alt" type="button" id="done-close">Fechar</button></div>
+  </div></div>`;
+    document.body.appendChild(d);
+    d.querySelector("#done-close").addEventListener("click", () => d.close());
+    d.querySelector("#done-plan").addEventListener("click", () => { d.close(); document.getElementById("plano")?.scrollIntoView({ behavior: "smooth" }); });
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  }
+  d.querySelector("#done-name").textContent = $("t-name").textContent;
+  d.querySelector("#done-no").textContent = $("t-no").textContent;
+  const prev = $("preview").querySelector("img");
+  d.querySelector("#done-ph").replaceChildren(...(prev ? [Object.assign(new Image(), { src: prev.src, alt: "" })] : []));
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  d.querySelector("#done-close").focus();
+}
