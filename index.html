@@ -3,29 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>30 POR UMA LINHA · Próxima paragem: 31.</title>
-<meta name="description" content="Bilheteira da viagem de anos do João pela Linha do Algarve. Domingo, 20 de dezembro de 2026.">
+<title>30 POR UMA LINHA · Próxima paragem: 31</title>
+<meta name="description" content="Bilheteira da viagem de anos do João pela Linha do Algarve. Sábado, 26 de dezembro de 2026.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#EEA81C">
+<meta name="theme-color" content="#141312">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="config.js"></script>
 </head>
 <body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <filter id="bz" x="-5%" y="-5%" width="110%" height="110%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="0.8" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.4" result="b"/>
+    <feComponentTransfer in="b" result="r"><feFuncA type="table" tableValues="0 0 0 1 1"/></feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="5" result="n"/>
+    <feDisplacementMap in="r" in2="n" scale="2.4" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n2"/>
+    <feComponentTransfer in="n2" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 0"/></feComponentTransfer>
+    <feComposite in="rough" in2="holes" operator="in" result="shape"/>
+    <feFlood flood-color="#ECE8DF"/>
+    <feComposite in2="shape" operator="in"/>
+  </filter>
+</svg>
 <header class="hero grain">
   <div class="wrap" style="position:relative;z-index:1">
-    <div class="topline"><span>Bilheteira fictícia</span><span>Edição 031</span></div>
-    <h1 class="piece" aria-label="30 por uma linha">
-      <span class="n30" aria-hidden="true"><span class="l o">30</span><span class="l f">30</span></span>
-      <span class="tag" aria-hidden="true">por uma</span>
-      <span class="linha" aria-hidden="true"><span class="l o">linha</span><span class="l f">linha</span></span>
+    <div class="topline"><span>Linha do Algarve · Edição 031</span><span>31º aniversário</span></div>
+    <h1 class="title" aria-label="30 por uma linha">
+      <svg viewBox="0 0 720 200" aria-hidden="true"><text x="0" y="200" textLength="720" lengthAdjust="spacingAndGlyphs" font-size="233" filter="url(#bz)">30 POR UMA</text></svg>
+      <svg viewBox="0 0 720 250" aria-hidden="true"><text x="0" y="250" textLength="720" lengthAdjust="spacingAndGlyphs" font-size="291" filter="url(#bz)">LINHA</text></svg>
     </h1>
-    <p class="sig">Próxima paragem: 31.</p>
-    <div class="facts">
-      <div><b>Quando</b>Domingo, 20 de dezembro de 2026</div>
-      <div><b>Check-in</b>10h00, junto à estação de Portimão</div>
-      <div><b>Percurso</b>Portimão → Fuseta → Tavira → Faro (transbordo) → Ferreiras → Portimão</div>
-      <div><b>Inscrições</b><span id="deadline">até sexta, 18 de dezembro, 23h59</span></div>
+    <div class="hero-grid">
+      <div class="head"><img src="assets/joao.svg" alt="Cabeça do João em halftone, de óculos escuros"><span class="stop-pill">Próxima paragem: 31</span></div>
+      <div class="facts">
+        <p class="big">Sábado<br>26.12.2026</p>
+        <div class="rule"></div>
+        <p class="mid">Check-in 10h00</p>
+        <p class="sm">Junto à estação de Portimão</p>
+        <div class="rule"></div>
+        <p class="sm">Portimão → Fuseta → Tavira → Faro → Ferreiras → Portimão</p>
+        <p class="sm pink">Almoço À do Rui · Jantar McDonald's</p>
+        <div><b>Inscrições</b><span id="deadline">até quinta, 24 de dezembro, 23h59</span></div>
+      </div>
     </div>
+    <p class="slogan">Serviço regional. Confusão nacional.</p>
     <a class="btn" href="#inscricao" id="cta">Garantir o meu passaporte</a>
   </div>
 </header>
@@ -33,7 +53,7 @@
 <main>
   <section>
     <div class="wrap">
-      <h2><span class="k">01 · O percurso</span>Serviço regional. Confusão nacional.</h2>
+      <h2><span class="k">01 · O percurso</span>Mapa da linha</h2>
       <p>Almoço na Fuseta, no <strong>À do Rui</strong>. Café e passeio em Tavira. Em Faro só mudamos de comboio. No regresso, paragem em Ferreiras no <strong>Snack-Bar Vidaul</strong>. Jantar no <strong>McDonald's de Portimão</strong>.</p>
       <p id="sched-flag"></p>
       <table class="timetable" aria-describedby="sched-flag">
@@ -102,10 +122,10 @@
       <div id="step2" hidden>
         <div class="alert ok" role="status" id="ok-msg">Inscrição guardada.</div>
         <div class="ticket" style="margin-top:18px">
-          <div class="main"><span>PASSAGEIRO</span><strong id="t-name"></strong><span>Classe Confusão · Origem Portimão · Destino Os 31</span></div>
+          <div class="main"><span>PASSAGEIRO</span><strong id="t-name"></strong><span>Classe Tibaria · Origem Portimão · Destino Os 31</span></div>
           <div class="no"><small>Nº</small><span id="t-no"></span></div>
         </div>
-        <h3 style="font:900 22px Archivo,sans-serif;text-transform:uppercase;margin:0 0 10px">Fotografia do passaporte</h3>
+        <h3 style="margin:0 0 10px">Fotografia do passaporte</h3>
         <div class="photo-box">
           <div class="preview" id="preview">Sem foto</div>
           <div>
@@ -122,7 +142,7 @@
           <strong>A tua ligação pessoal.</strong> Guarda-a para enviar ou trocar a fotografia mais tarde, até ao fecho das inscrições. Não a partilhes.
           <div class="linkbox"><input id="mylink" readonly aria-label="Ligação pessoal"><button class="btn small alt" type="button" id="copy">Copiar</button></div>
         </div>
-        <p class="hint">O passaporte é personalizado depois de fecharem as inscrições, no sábado 19/12, e entregue no check-in.</p>
+        <p class="hint">O passaporte é entregue no check-in, no sábado 26/12.</p>
       </div>
     </div>
   </section>
